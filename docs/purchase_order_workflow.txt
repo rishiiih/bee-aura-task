@@ -1,0 +1,95 @@
+DOCUMENT: Purchase Order Approval Workflow
+SOURCE: ERP Procurement Module Manual, Module: Purchasing & Procurement
+VERSION: 2.9
+
+===========================
+1. OVERVIEW
+===========================
+The Purchase Order (PO) Approval Workflow is a configurable approval routing process that ensures all procurement requests are reviewed and authorized by the appropriate personnel before being sent to vendors. It enforces financial controls, budget compliance, and segregation of duties.
+
+===========================
+2. PO LIFECYCLE STAGES
+===========================
+Draft → Submitted → Pending Approval → Approved → Sent to Vendor → Goods Receipt → Invoice Matched → Closed
+
+- Draft: PO is created but not yet submitted. No commitment recorded.
+- Submitted: PO is submitted for approval. Budget commitment is tentatively reserved.
+- Pending Approval: PO is awaiting action by an approver in the workflow queue.
+- Approved: All required approvers have authorized the PO. PO is ready to be sent to the vendor.
+- Sent to Vendor: Vendor acknowledgment expected within the configured SLA (default: 2 business days).
+- Goods Receipt: Warehouse updates the PO with quantities received. Partial receipts are allowed.
+- Invoice Matched: AP team matches vendor invoice to PO and Goods Receipt (3-Way Match).
+- Closed: All quantities received, invoices matched, and payments completed.
+
+===========================
+3. STEP-BY-STEP: CREATING A PURCHASE ORDER
+===========================
+Step 1: Navigate to Procurement > Purchase Orders > New PO.
+Step 2: Select the Vendor from the approved vendor list. Vendors not on the approved list cannot be selected.
+Step 3: Enter the required delivery date and delivery site/warehouse.
+Step 4: Add line items:
+   - Item Code or Item Description
+   - Quantity
+   - Unit Price (auto-populated from vendor price list if available, otherwise enter manually)
+   - Unit of Measure
+   - GL Account (cost account to charge the purchase to)
+   - Cost Center (required for expense items)
+   - Project Code (required if purchase is project-specific)
+Step 5: Verify the total amount and confirm budget availability (the system checks the budget automatically on submission).
+Step 6: Attach any supporting documents (quotations, vendor proposals).
+Step 7: Click "Submit for Approval."
+
+===========================
+4. APPROVAL THRESHOLDS (DEFAULT CONFIGURATION)
+===========================
+- PO Value < $1,000: Auto-approved. No manual approval required.
+- PO Value $1,000 – $10,000: Department Manager approval required.
+- PO Value $10,001 – $50,000: Department Manager + Finance Manager approval required.
+- PO Value $50,001 – $200,000: Department Manager + Finance Manager + VP of Operations required.
+- PO Value > $200,000: Full executive approval chain including CFO and CEO required. Mandatory Board Notification email sent.
+
+These thresholds are configurable by the System Administrator via Procurement > Configuration > Approval Rules.
+
+===========================
+5. APPROVER ACTIONS
+===========================
+Approvers receive an email notification and an in-app task in their Approval Inbox.
+- To Approve: Procurement > My Approvals > Select PO > Click "Approve." Optionally add comments.
+- To Reject: Click "Reject" and provide a mandatory rejection reason. The PO returns to Draft status and the requestor is notified.
+- To Return for Revision: Click "Return" to send back to the requestor with comments without fully rejecting.
+- Delegation: Approvers can delegate their approval authority to a colleague during leave via HR > My Profile > Approval Delegation.
+
+===========================
+6. 3-WAY MATCHING PROCESS
+===========================
+The 3-Way Match is performed by the AP team after goods are received:
+- Document 1: Approved Purchase Order (quantities and prices agreed upon)
+- Document 2: Goods Receipt Note (quantities actually received by warehouse)
+- Document 3: Vendor Invoice (vendor's request for payment)
+
+Steps:
+Step 1: AP > Invoice Processing > New Invoice.
+Step 2: Link the vendor invoice to the original PO number.
+Step 3: The system automatically compares PO price vs. Invoice price and PO quantity vs. GRN quantity.
+Step 4: If within the configured tolerance (default: ±2% on price, 0 variance on quantity), the invoice is auto-approved for matching.
+Step 5: Variances outside tolerance require a Price Variance Approval from the Finance Manager.
+
+===========================
+7. EMERGENCY PURCHASE ORDERS
+===========================
+- For urgent purchases that cannot wait for the standard workflow, a "Rush PO" flag can be set.
+- Rush POs still require post-facto approval within 24 hours of creation.
+- A Rush PO report is generated daily and sent to the Finance Manager and VP of Operations.
+- Repeated use of Rush POs by a department will trigger a compliance review.
+
+===========================
+8. COMMON ISSUES
+===========================
+Issue: "Vendor Not Found in Approved List"
+  → The vendor must be onboarded first. Submit a New Vendor Request via Procurement > Vendor Management > New Vendor Request.
+
+Issue: "Budget Exceeded - PO Cannot Be Submitted"
+  → A budget transfer or budget amendment must be approved before the PO can proceed. Contact the Finance Manager.
+
+Issue: "Approver Not Responding"
+  → After 48 hours, the system auto-escalates to the approver's manager. Requestors can also manually escalate via the PO > Escalate button.

@@ -1,0 +1,87 @@
+DOCUMENT: ERP Tax Configuration Setup Guide
+SOURCE: ERP System Administration Manual, Module: Tax Management
+VERSION: 2.5
+
+===========================
+1. OVERVIEW
+===========================
+The Tax Configuration module allows administrators to define tax authorities, tax codes, tax rates, and tax groups used throughout the ERP system in sales orders, purchase orders, and invoices. Correct tax setup is critical for regulatory compliance and accurate financial reporting.
+
+===========================
+2. TAX COMPONENTS HIERARCHY
+===========================
+Tax Authority → Tax Code → Tax Rate → Tax Group → Tax Schedule
+- Tax Authority: The government body collecting the tax (e.g., Federal IRS, State Revenue Dept).
+- Tax Code: A unique identifier for a specific tax rule (e.g., "VAT-20", "GST-CA-5").
+- Tax Rate: The percentage applied (e.g., 20%, 5%, 0%).
+- Tax Group: A collection of tax codes applied together (e.g., "EU-VAT-STANDARD" may include both federal and municipal taxes).
+- Tax Schedule: Assigned to items, customers, or vendors to determine which taxes apply in a transaction.
+
+===========================
+3. STEP-BY-STEP: CREATING A NEW TAX CODE
+===========================
+Step 1: Navigate to System Administration > Tax Management > Tax Codes.
+Step 2: Click "New" to create a new tax code record.
+Step 3: Fill in the following fields:
+   - Tax Code ID: A short, descriptive identifier (e.g., "VAT-UK-20").
+   - Description: Full name of the tax (e.g., "UK Standard VAT 20%").
+   - Tax Authority: Select or create the relevant tax authority.
+   - Tax Type: Select from the dropdown: Sales Tax, VAT, Withholding Tax, GST, etc.
+   - Rate (%): Enter the tax percentage (e.g., 20).
+   - Effective Date: The date from which this tax code is valid.
+   - Expiry Date: Leave blank if the code does not expire.
+   - GL Account (Tax Payable): The general ledger account to which collected tax will be posted.
+   - GL Account (Tax Receivable): The GL account for input tax (for VAT-registered businesses).
+Step 4: In the "Applicability" section, define conditions:
+   - Country/Region restrictions
+   - Customer Class or Vendor Class applicability
+   - Item Category restrictions (e.g., tax-exempt items like basic food)
+Step 5: Save and Activate the tax code. It will not appear in transactions until it is set to Active status.
+
+===========================
+4. STEP-BY-STEP: CREATING A TAX GROUP
+===========================
+Step 1: Navigate to Tax Management > Tax Groups > New.
+Step 2: Enter a Tax Group ID and Description.
+Step 3: In the "Tax Codes" sub-grid, add all applicable tax codes that should apply together.
+Step 4: Set the calculation method:
+   - Sequential: Each tax is calculated on the previous tax's base.
+   - Simultaneous: All taxes are calculated on the original base amount.
+Step 5: Save the Tax Group.
+
+===========================
+5. ASSIGNING TAX SCHEDULES
+===========================
+Tax Schedules link Tax Groups to specific Customer/Vendor accounts or Item records.
+- To assign to a Customer: Navigate to AR > Customers > [Select Customer] > Tax Settings tab > Tax Schedule field.
+- To assign to a Vendor: Navigate to AP > Vendors > [Select Vendor] > Tax Settings tab > Tax Schedule field.
+- To assign to an Item: Navigate to Inventory > Items > [Select Item] > Tax tab > Default Tax Schedule.
+
+===========================
+6. TAX EXEMPTION HANDLING
+===========================
+- To mark a customer as tax-exempt: Accounts Receivable > Customer > Tax Information > Check "Tax Exempt" checkbox and enter the Exemption Certificate Number and Expiry Date.
+- Exempt sales will post to a separate "Tax Exempt Sales" GL account for reporting.
+- The system will automatically generate a tax exemption report for audit purposes at period-end.
+
+===========================
+7. COMMON TAX CONFIGURATION ERRORS
+===========================
+Error: "No Tax Code Found for This Transaction"
+  → The item or customer/vendor does not have a Tax Schedule assigned. Assign the correct Tax Schedule.
+
+Error: "Tax Amount Mismatch on Invoice"
+  → The tax code rate was changed after the order was created. Recalculate taxes on the document or re-create the order.
+
+Error: "GL Account Missing on Tax Code"
+  → The Tax Payable GL Account field is empty. Update the tax code with the correct account.
+
+===========================
+8. TAX REPORTING
+===========================
+- Navigate to Financial Reporting > Tax Reports to generate:
+  - VAT Return Report
+  - Sales Tax Liability Report
+  - Withholding Tax Summary
+  - Tax Reconciliation Report (compares tax ledger to tax module records)
+- Reports can be filtered by Tax Authority, Tax Code, Date Range, and Entity.

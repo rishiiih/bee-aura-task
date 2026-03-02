@@ -1,0 +1,112 @@
+DOCUMENT: Period-End Closing Checklist and Procedures
+SOURCE: ERP Finance Module Manual, Module: Period Close Management
+VERSION: 3.0
+
+===========================
+1. OVERVIEW
+===========================
+The period-end close is the structured process of finalizing all financial transactions for a given accounting period, reconciling all accounts, and producing accurate financial statements. It must be completed before the next period's reporting cycle begins. A typical monthly close should be completed within 3-5 business days after month-end.
+
+===========================
+2. PERIOD-END CLOSE CHECKLIST
+===========================
+
+--- ACCOUNTS PAYABLE (AP) ---
+[ ] 1. Ensure all vendor invoices received by month-end are entered and posted.
+[ ] 2. Run the AP Aging Report and review any invoices overdue > 60 days.
+[ ] 3. Reconcile the AP Sub-Ledger to the AP Control Account in the General Ledger.
+[ ] 4. Post all vendor payments processed during the month.
+[ ] 5. Accrue for invoices received but not yet entered (Accrued AP Journal Entry).
+[ ] 6. Clear any GR/IR (Goods Receipt / Invoice Receipt) account discrepancies.
+
+--- ACCOUNTS RECEIVABLE (AR) ---
+[ ] 7. Ensure all customer invoices for the month are issued and posted.
+[ ] 8. Run the AR Aging Report. Identify and follow up on overdue customer accounts.
+[ ] 9. Post all customer receipts and bank deposits.
+[ ] 10. Reconcile the AR Sub-Ledger to the AR Control Account in the General Ledger.
+[ ] 11. Review and post any bad debt write-offs approved by management.
+[ ] 12. Accrue for earned but uninvoiced revenue (Deferred Revenue / Accrued Revenue entries).
+
+--- BANK AND CASH ---
+[ ] 13. Download and import bank statements for all company bank accounts.
+[ ] 14. Complete the Bank Reconciliation for each account (GL balance vs. bank statement balance).
+[ ] 15. Investigate and clear all outstanding reconciling items > 30 days old.
+[ ] 16. Post all bank charges, interest income, and bank error corrections.
+
+--- FIXED ASSETS ---
+[ ] 17. Post monthly depreciation run: Fixed Assets > Depreciation > Post Depreciation.
+[ ] 18. Record any new asset acquisitions or disposals.
+[ ] 19. Reconcile the Fixed Asset Register to the GL Fixed Asset accounts.
+
+--- PAYROLL ---
+[ ] 20. Confirm payroll journal entries for the month have been posted from the Payroll module.
+[ ] 21. Reconcile payroll tax payable accounts to payroll system reports.
+
+--- GENERAL LEDGER ---
+[ ] 22. Post all manual adjusting journal entries (accruals, prepayments, corrections).
+[ ] 23. Review and post all recurring journal entries for the month.
+[ ] 24. Post all intercompany eliminations (for consolidated entities).
+[ ] 25. Run a Trial Balance report and review for any unusual account balances.
+[ ] 26. Ensure all suspense accounts net to zero.
+
+--- INVENTORY ---
+[ ] 27. Run Inventory Valuation Report and compare to GL Inventory account balances.
+[ ] 28. Post any inventory adjustment journal entries for write-offs or count variances.
+
+--- FINAL STEPS ---
+[ ] 29. Run the Pre-Close Validation Report: GL > Reports > Pre-Close Checklist.
+[ ] 30. Obtain CFO or Finance Manager sign-off on the close.
+[ ] 31. Lock the accounting period: GL > Period Management > Close Period.
+[ ] 32. Generate and distribute the month-end financial statements:
+      - Balance Sheet
+      - Income Statement (P&L)
+      - Cash Flow Statement
+      - Department-level Cost Center Reports
+
+===========================
+3. HOW TO CLOSE AN ACCOUNTING PERIOD
+===========================
+Step 1: Confirm all checklist items above are completed.
+Step 2: Navigate to General Ledger > Period Management > Fiscal Periods.
+Step 3: Select the period to close (e.g., "February 2026").
+Step 4: Click "Close Period." The system will run a validation check.
+   - If validation fails, the system lists unposted documents that must be resolved.
+Step 5: Enter the closing authorization password (Finance Manager credentials required).
+Step 6: Confirm. The period status changes from "Open" to "Closed."
+Step 7: Verify that new transactions default to the next open period's date.
+
+A closed period can only be reopened by a System Administrator in consultation with the CFO. All reopening events are logged in the System Audit Trail.
+
+===========================
+4. ACCRUAL JOURNAL ENTRIES
+===========================
+Accruals are created for expenses incurred but not yet invoiced, and revenue earned but not yet billed.
+
+Example — Accrued Expense:
+  DR  Office Supplies Expense (6100)       $500
+  CR  Accrued Expenses Payable (2200)      $500
+  (To accrue office supply expense for March, invoice pending)
+
+This entry is typically set as a "Reversing Entry" so it auto-reverses on the first day of the next period.
+
+===========================
+5. COMMON PERIOD-END ERRORS
+===========================
+Error: "Cannot Close Period — Unposted Documents Exist"
+  → Navigate to GL > Reports > Unposted Documents Report. Post or delete all listed documents.
+
+Error: "Bank Reconciliation Incomplete"
+  → The period cannot close if any bank account has an incomplete reconciliation. Complete all bank recs first.
+
+Error: "Intercompany Accounts Do Not Eliminate"
+  → One or more intercompany transactions are not matched or are in different periods. Run the Intercompany Reconciliation report and resolve discrepancies.
+
+===========================
+6. REPORTING AFTER CLOSE
+===========================
+After the period is closed, generate the following mandatory reports and store in the shared Finance drive:
+- GL Detail Listing (all transactions by account for the period)
+- Account Reconciliation Workbook (balance sheet accounts)
+- Financial Statements Package (BS, IS, CF)
+- Management Report with variance analysis vs. budget
+- Tax Reports (VAT/Sales Tax returns, if applicable)

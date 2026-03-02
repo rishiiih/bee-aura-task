@@ -1,0 +1,79 @@
+DOCUMENT: General Ledger and Chart of Accounts Setup
+SOURCE: ERP Finance Module Manual, Module: General Ledger
+VERSION: 4.1
+
+===========================
+1. OVERVIEW
+===========================
+The Chart of Accounts (COA) is the backbone of the ERP's financial structure. It defines all GL accounts used to record financial transactions. Every journal entry, invoice, payment, and asset transaction posts to a GL account. Proper COA setup is essential before any financial transactions can be processed.
+
+===========================
+2. GL ACCOUNT TYPES
+===========================
+- Balance Sheet Accounts (Permanent):
+  - Assets (1000–1999): Cash, Accounts Receivable, Inventory, Fixed Assets
+  - Liabilities (2000–2999): Accounts Payable, Loans, Tax Payable
+  - Equity (3000–3999): Common Stock, Retained Earnings
+- Income Statement Accounts (Temporary — closed at year-end):
+  - Revenue (4000–4999): Sales Revenue, Service Revenue
+  - Cost of Goods Sold (5000–5999): Direct Labor, Direct Material
+  - Operating Expenses (6000–7999): Salaries, Rent, Utilities
+  - Other Income/Expense (8000–8999): Interest Income, Depreciation
+
+===========================
+3. STEP-BY-STEP: CREATING A NEW GL ACCOUNT
+===========================
+Step 1: Navigate to General Ledger > Chart of Accounts > Accounts.
+Step 2: Click "New Account."
+Step 3: Fill in the mandatory fields:
+   - Account Number: Must follow the company's numbering convention (e.g., 4-digit or 6-digit).
+   - Account Name: A clear, descriptive name (e.g., "Sales Revenue - Domestic").
+   - Account Type: Select from Assets, Liabilities, Equity, Revenue, or Expense.
+   - Normal Balance: Debit (for Assets and Expenses) or Credit (for Liabilities, Equity, Revenue).
+   - Currency: Default currency for the account (usually functional currency).
+   - Account Group: Used for financial statement grouping (e.g., "Current Assets," "Operating Expenses").
+Step 4: Optional fields:
+   - Sub-Account: Link to a parent account for sub-ledger reporting.
+   - Cost Center Required: Flag to enforce cost center entry on all postings to this account.
+   - Project Required: Flag to require project code on postings.
+   - Reconciliation Account: Check if this is a control account (e.g., AR Control, AP Control) that is posted to via sub-ledger only.
+Step 5: In the "Allowed Postings" section, define:
+   - Whether manual journal entries are allowed.
+   - Which posting types are allowed (e.g., Vendor Invoice, Customer Invoice, Asset).
+Step 6: Save and activate the account.
+
+===========================
+4. ACCOUNT BLOCKING AND DELETION
+===========================
+- Blocking: An account can be blocked to prevent new postings without deleting historical data. Navigate to the account > Status > Set to "Blocked."
+- Deletion: A GL account can only be deleted if it has no transaction history. If transactions exist, the account must be blocked instead.
+
+===========================
+5. FISCAL PERIODS AND YEAR-END CLOSE
+===========================
+- The ERP uses fiscal periods (typically 12 monthly periods + optional special periods for adjustments).
+- To open or close a fiscal period: Navigate to General Ledger > Fiscal Periods > Period Management.
+- Year-End Close Process:
+  Step 1: Run the Pre-Close Checklist report to identify unposted items.
+  Step 2: Post all final adjusting journal entries.
+  Step 3: Run the "Year-End Close" routine from GL > Period Close > Year-End Close Wizard.
+  Step 4: The system automatically creates closing entries: debiting all revenue accounts and crediting all expense accounts, with the net posted to Retained Earnings.
+  Step 5: Open the new fiscal year's periods.
+
+===========================
+6. JOURNAL ENTRIES
+===========================
+- Manual Journal Entry: General Ledger > Journal Entries > New > Manual.
+  - Must balance (total debits = total credits).
+  - Requires a posting date, reference number, and description.
+  - Requires approver sign-off if over defined threshold.
+- Reversing Journal Entry: A journal entry that is automatically reversed on the first day of the next period. Used for accruals.
+- Recurring Journal Entry: Set up templates for entries that repeat monthly (e.g., depreciation, rent).
+
+===========================
+7. COST CENTERS
+===========================
+- Cost centers allow departmental tracking of revenues and expenses.
+- Navigate to GL > Dimensions > Cost Centers > New to create a cost center.
+- Cost centers are assigned to department heads and used as mandatory dimensions on expense accounts.
+- Cost Center reports are available under Financial Reporting > Dimensional Reports > Cost Center P&L.

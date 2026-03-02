@@ -1,0 +1,68 @@
+DOCUMENT: ERP Invoice Reversal Procedures
+SOURCE: ERP Operations Manual, Module: Accounts Payable / Accounts Receivable
+VERSION: 3.2
+
+===========================
+1. OVERVIEW
+===========================
+Invoice reversal is the process of creating a counter-document that nullifies a previously posted invoice. This is used when an invoice was posted with incorrect amounts, wrong vendor/customer, wrong GL account, or in the wrong accounting period.
+
+===========================
+2. TYPES OF REVERSALS
+===========================
+- Full Reversal: Completely negates the original invoice. All line items are reversed.
+- Partial Reversal: Only specific line items or amounts are reversed.
+- Credit Memo: Used on the Accounts Receivable side to reduce a customer's outstanding balance.
+- Debit Memo: Used on the Accounts Payable side to reduce what is owed to a vendor.
+
+===========================
+3. STEP-BY-STEP: REVERSING A VENDOR INVOICE (AP)
+===========================
+Step 1: Navigate to Accounts Payable > Invoices > Posted Invoices.
+Step 2: Search for the invoice using the Invoice Number, Vendor ID, or Posting Date.
+Step 3: Open the invoice and verify it has a status of "Posted." Invoices with a "Paid" or "In Payment" status cannot be directly reversed until the payment is unreconciled.
+Step 4: Click the "Reverse" button in the action toolbar.
+Step 5: In the Reversal dialog box, select:
+   - Reversal Reason Code (e.g., "Error in Entry," "Incorrect Period," "Duplicate Entry").
+   - Reversal Date: This defaults to today's date but should be changed to match the original posting period if the period is still open or to the first day of the next open period.
+Step 6: Click "Confirm." The system will generate a reversal document with the same line items but with opposite debit/credit signs.
+Step 7: The original invoice status changes to "Reversed" and the reversal document status is "Posted."
+Step 8: Print or save the reversal document for audit trail purposes.
+
+===========================
+4. STEP-BY-STEP: REVERSING A CUSTOMER INVOICE (AR)
+===========================
+Step 1: Navigate to Accounts Receivable > Invoices > Customer Invoices.
+Step 2: Locate the invoice using Invoice Number or Customer Account.
+Step 3: Confirm the invoice status is "Open" or "Posted."
+Step 4: Click "Create Credit Note" (also referred to as Reverse Invoice in some ERP versions).
+Step 5: Select the Credit Note date and reason code.
+Step 6: Choose whether to automatically apply the credit note against the original invoice or leave it open for manual application.
+Step 7: Confirm and post the credit note.
+
+===========================
+5. REVERSAL RULES AND RESTRICTIONS
+===========================
+- You cannot reverse an invoice if the accounting period is closed. You must first request a period reopening from the Finance Manager or post the reversal to the next open period.
+- Partially paid invoices: The payment must be reversed or unreconciled before the invoice can be reversed.
+- Invoices that are part of a completed payment run cannot be reversed individually. The entire payment batch must be voided first.
+- Intercompany invoices require reversals to be initiated from the originating company and will automatically generate a counter-document in the receiving company.
+
+===========================
+6. APPROVAL WORKFLOW FOR REVERSALS
+===========================
+- Reversals below $5,000 can be processed by a Senior Accountant without additional approval.
+- Reversals between $5,000 and $50,000 require Finance Manager approval.
+- Reversals above $50,000 require CFO approval and must be logged in the Audit Exception Register.
+
+===========================
+7. COMMON ERROR MESSAGES
+===========================
+Error: "Fiscal Period is Closed"
+  → Solution: Change the reversal date to a date within an open fiscal period.
+
+Error: "Document is Already Cleared"
+  → Solution: Unclear the document first via AP > Reconciliation > Undo Clearing.
+
+Error: "Reversal Not Allowed - Payment Exists"
+  → Solution: Void or reverse the payment first, then reverse the invoice.
