@@ -3,11 +3,9 @@ langchain==0.3.14
 langchain-groq==0.2.4
 langchain-community==0.3.14
 
-# Vector Store
+# Vector Store (includes ONNX embeddings)
+langchain-chroma==0.2.1
 chromadb==0.6.3
-
-# Embeddings (local, ONNX-based — no torch, no API key needed)
-fastembed==0.4.2
 
 # Document Loaders
 pypdf==5.3.0
@@ -15,4 +13,3 @@ pypdf==5.3.0
 # App & Utilities
 streamlit==1.42.0
 python-dotenv==1.0.1
-tiktoken==0.9.0
